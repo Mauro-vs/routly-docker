@@ -1,0 +1,34 @@
+# --- Fuera del repositorio ---
+# Configuración local de Claude Code
+.claude/
+
+# --- Dependencias y compilados ---
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# --- Variables de entorno (solo se sube la plantilla) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs ---
+logs/
+*.log
+
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+
+# Restos de las herramientas de pruebas del navegador
+.playwright-mcp/
+
+*.md
+
+!README.md
+.code-review-graphignore
+moto-routes-dashboard/PRODUCT.md

@@ -1,0 +1,122 @@
+:host {
+  display: block;
+  /* contenedor de los textos .sr-only (posición absoluta): si no, escapan del
+     desplazamiento de la tabla y ensanchan la página */
+  position: relative;
+  /* Si aun así el contenido no cabe, se desplaza la tabla y no la página. */
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Cabecera oscura, con el ángulo del logo en los dos extremos. */
+th {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: left;
+  color: var(--color-on-band);
+  background: var(--color-band);
+  /* tapa la junta entre celdas, que el navegador deja al redondear los anchos */
+  box-shadow: 1px 0 0 var(--color-band);
+  white-space: nowrap;
+}
+
+th:first-child {
+  clip-path: polygon(6px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+th:last-child {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  /* Un texto largo sin espacios se parte en vez de ensanchar la tabla. */
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 901px) {
+  /* Una columna estrecha no parte palabras normales ("Responsable"); solo las que no
+     caben en ningún caso (un nombre de lugar de 58 letras). */
+  td {
+    min-width: 6.5rem;
+  }
+}
+
+/* columnas de cifras: alineadas a la derecha y con dígitos del mismo ancho */
+.is-end {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr {
+  transition: background var(--motion-fast) var(--motion-ease);
+}
+
+/* también con el teclado: la fila del control con el foco se ilumina igual */
+tbody tr:hover,
+tbody tr:focus-within {
+  background: color-mix(in srgb, var(--color-primary) 7%, transparent);
+}
+
+/* Cabecera fija bajo la barra superior. Necesita que la tabla no sea un contenedor de
+   desplazamiento: a este ancho sus columnas caben, así que el overflow sobra. */
+@media (min-width: 1100px) {
+  :host {
+    overflow: visible;
+  }
+
+  th {
+    position: sticky;
+    top: var(--layout-topbar);
+    z-index: 1;
+  }
+}
+
+/* fila apagada (por ejemplo, un registro inactivo): texto atenuado */
+tr.is-muted td {
+  color: var(--color-text-muted);
+}
+
+/* En móvil cada fila es un bloque: la primera celda arriba y el resto en dos columnas,
+   con el nombre de la columna delante del valor. */
+@media (max-width: 900px) {
+  thead {
+    display: none;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  td {
+    padding: 0;
+    border: 0;
+  }
+
+  td.is-wide {
+    grid-column: 1 / -1;
+  }
+
+  td.is-end {
+    text-align: left;
+    white-space: normal;
+  }
+
+  td[data-label]::before {
+    content: attr(data-label) ' ';
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+}

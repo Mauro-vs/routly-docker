@@ -1,0 +1,10 @@
+# Finales de línea LF en el repositorio, sea cual sea el sistema
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
+
+# Datos de MongoDB para la imagen (binario)
+*.archive binary

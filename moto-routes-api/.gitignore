@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+logs/
+# Las fotos que suben los usuarios (UPLOADS_DIR)
+uploads/

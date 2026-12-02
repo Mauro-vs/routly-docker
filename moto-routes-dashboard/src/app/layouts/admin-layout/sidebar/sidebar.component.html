@@ -1,0 +1,117 @@
+<div class="side__head">
+  <a class="brand" routerLink="/" aria-label="Routly, ir al Dashboard">
+    <ui-brand-mark />
+    <small>Admin</small>
+  </a>
+  @if (drawer()) {
+    <button
+      type="button"
+      class="side__btn"
+      aria-label="Cerrar el menú"
+      (click)="closeRequest.emit()"
+    >
+      <ui-icon name="x" />
+    </button>
+  }
+</div>
+
+<nav class="nav" aria-label="Principal" #nav>
+  <!-- Marca de la sección activa: se desliza de una a otra (ver placeIndicator) -->
+  <span
+    class="nav__indicator"
+    aria-hidden="true"
+    [style.opacity]="indicatorY() === null ? 0 : 1"
+    [style.height.px]="indicatorHeight()"
+    [class.is-ready]="indicatorReady()"
+    [style.transform]="'translateY(' + (indicatorY() ?? 0) + 'px)'"
+  ></span>
+
+  <div class="nav__content" #navContent>
+    <ul>
+      <ng-container *ngTemplateOutlet="entry; context: { $implicit: home }" />
+    </ul>
+
+    @for (group of groups; track group.label; let index = $index) {
+      <div class="nav__group" [class.is-collapsed]="isCollapsed(group.label)">
+        <button
+          type="button"
+          class="nav__label"
+          [id]="'nav-group-' + index"
+          [attr.aria-expanded]="!isCollapsed(group.label)"
+          [attr.aria-controls]="'nav-list-' + index"
+          (click)="toggle(group.label)"
+        >
+          {{ group.label }}
+          @if (isCollapsed(group.label) && hasActive(group)) {
+            <span class="nav__here" aria-hidden="true"></span>
+            <span class="sr-only">(contiene la página actual)</span>
+          }
+          <ui-icon class="nav__chevron" name="caret-right" />
+        </button>
+        <div class="nav__collapse" [id]="'nav-list-' + index" [inert]="isCollapsed(group.label)">
+          <ul [attr.aria-labelledby]="'nav-group-' + index">
+            @for (item of group.items; track item.id) {
+              <ng-container *ngTemplateOutlet="entry; context: { $implicit: item }" />
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+
+  <ng-template #entry let-item>
+    @if (item.pending) {
+      <li class="nav__item nav__item--soon">
+        <ui-icon [name]="item.icon" />{{ item.label }}
+        <span class="nav__soon">pronto</span>
+      </li>
+    } @else {
+      <li>
+        <a
+          class="nav__item"
+          [class.is-active]="item.id === activeId()"
+          [attr.aria-current]="item.id === activeId() ? 'page' : null"
+          [routerLink]="item.path"
+        >
+          <ui-icon [name]="item.icon" />
+          {{ item.label }}
+          @if (badges.count(item.id); as count) {
+            <span class="nav__count num">
+              {{ count }}<span class="sr-only">{{ count === 1 ? ' registro' : ' registros' }}</span>
+            </span>
+          }
+        </a>
+      </li>
+    }
+  </ng-template>
+</nav>
+
+<a class="nav__item docs" [href]="docsUrl" target="_blank" rel="noopener">
+  <ui-icon name="book-open" />
+  Documentación API
+  <span class="sr-only">(se abre en una pestaña nueva)</span>
+  <ui-icon class="docs__out" name="arrow-up-right" />
+</a>
+
+<div class="status" role="status">
+  <span
+    class="status__dot"
+    aria-hidden="true"
+    [class.status__dot--offline]="status() === 'offline'"
+    [class.status__dot--checking]="status() === 'checking'"
+  ></span>
+  <div class="status__text">
+    {{ statusLabel() }}
+    <span>{{ host }}</span>
+  </div>
+  @if (status() === 'offline') {
+    <button
+      type="button"
+      class="side__btn"
+      aria-label="Volver a comprobar la conexión"
+      (click)="retry()"
+    >
+      <ui-icon name="arrows-clockwise" />
+    </button>
+  }
+</div>
