@@ -515,3 +515,27 @@ Hecho por **Mauro** como proyecto del módulo de Desarrollo Web en Entorno Servi
 Se publica bajo licencia [MIT](LICENSE): puedes usar, copiar y modificar el código siempre que mantengas el aviso de copyright.
 
 <p align="right"><a href="#top">Volver arriba</a></p>
+
+## Despliegue con Docker (API + MongoDB con datos)
+
+Imágenes publicadas en GitHub Container Registry:
+- `ghcr.io/mauro-vs/routly-api:1.0`: la API REST (Node.js)
+- `ghcr.io/mauro-vs/routly-mongo:1.0`: MongoDB 7.0 con los datos iniciales
+
+Solo hace falta Docker (con Docker Compose). No hay que instalar Node.js ni MongoDB.
+
+```bash
+git clone https://github.com/Mauro-vs/routly-docker.git
+cd routly-docker
+cp .env.example .env        # y pon tu propia contraseña en .env
+docker compose pull         # descarga las imágenes desde ghcr.io
+docker compose up -d        # arranca MongoDB y la API
+```
+
+Abre http://localhost:3000/api/shop/experiences (o la documentación en http://localhost:3000/api/docs).
+
+Parar:
+```bash
+docker compose down         # para y borra los contenedores (los datos se conservan)
+docker compose down -v      # además BORRA los datos (vuelven los iniciales)
+```
