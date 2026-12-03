@@ -521,6 +521,7 @@ Se publica bajo licencia [MIT](LICENSE): puedes usar, copiar y modificar el cód
 Imágenes publicadas en GitHub Container Registry:
 - `ghcr.io/mauro-vs/routly-api:1.0`: la API REST (Node.js)
 - `ghcr.io/mauro-vs/routly-mongo:1.0`: MongoDB 7.0 con los datos iniciales
+- `ghcr.io/mauro-vs/routly-web:1.0`: la web pública (Angular compilado, servido con Nginx)
 
 Solo hace falta Docker (con Docker Compose). No hay que instalar Node.js ni MongoDB.
 
@@ -532,7 +533,7 @@ docker compose pull         # descarga las imágenes desde ghcr.io
 docker compose up -d        # arranca MongoDB y la API
 ```
 
-Abre http://localhost:3000/api/shop/experiences (o la documentación en http://localhost:3000/api/docs).
+Abre la web en http://localhost:8080 (la API está en http://localhost:3000/api/docs).
 
 Parar:
 ```bash
